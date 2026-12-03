@@ -1,0 +1,14 @@
+services:
+  research-api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - research-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  research-data:
